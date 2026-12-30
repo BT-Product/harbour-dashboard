@@ -30,11 +30,10 @@ be the whole story. Its hypothesis was about how clients *felt*, and nobody
 asked which business number it was supposed to move until three weeks in.
 
 When that question was asked, the answer paused the project. Harbour served
-clients who had already signed, for the 60–90 days a transaction takes: five or
-six people a year. The agent's business needed to grow from roughly six deals a
-year to ten or twelve, and those deals are won in the *years between*
+clients who had already signed, for the 60 to 90 days a transaction takes. The
+relationships that grow an agent's business are built in the *years between*
 transactions, when past clients and acquaintances decide who to call. A product
-that only exists during a transaction can't move that number, however well it
+that only exists during a transaction can't reach that time, however well it
 works.
 
 The pilot also could never have validated the hypothesis. It reached one real

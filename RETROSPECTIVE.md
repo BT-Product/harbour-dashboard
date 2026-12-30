@@ -34,8 +34,9 @@ per-brokerage theming, and licence disclosure.
 
 Three events shaped the period: the first real client signing in (2026-09-11), a
 managing broker review that reversed two shipped features (2026-09-22), and a
-business review that found Harbour serves 5–6 clients a year for ~90 days each
-while the business needs to go from 6 deals a year to 10–12 (2026-10-01).
+business review that found Harbour serves clients for only the ~90 days of a
+transaction, while the relationships that grow the business last years
+(2026-10-01).
 Harbour is now **paused**, and the sphere-nurture problem became the next
 project (Kindling).
 
@@ -122,10 +123,10 @@ still the wrong thing to build *first*.
 **Root cause identified:**
 It began with an observation — "this process is hard for clients and agents" —
 rather than with evidence about the business. Harbour serves clients who already
-signed. The business constraint is that only 5–6 people sign a year, and the
-relationships that produce them are built over years, in the 90% of time Harbour
-does not touch. A product serving in-transaction clients cannot move that number
-no matter how good it is.
+signed. The business constraint is winning new clients, and the relationships
+that produce them are built over years, in the time Harbour does not touch. A
+product serving in-transaction clients cannot change that no matter how good it
+is.
 
 **Proposed solution:**
 Every future product idea starts with the business number it moves and what

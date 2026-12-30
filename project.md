@@ -9,9 +9,7 @@ language, home tour history with agent notes, and — for move-up buyers
 carrying two transactions — how their sale and purchase timelines relate
 to each other and where the coordination risk sits.
 
-Built multi-tenant from day one (a single `agents` tenant today, Britton),
-with the eventual play being B2B2C SaaS: other agents as paying customers,
-their clients as end users. Waypoint (lead generation) is a separate
+Built multi-tenant from day one (a single `agents` tenant, Britton). Waypoint (lead generation) is a separate
 product — no shared branding, data, or logic with Harbour.
 
 ## Current phase
