@@ -37,8 +37,8 @@ managing broker review that reversed two shipped features (2026-09-22), and a
 business review that found Harbour serves clients for only the ~90 days of a
 transaction, while the relationships that grow the business last years
 (2026-10-01).
-Harbour is now **paused**, and the sphere-nurture problem became the next
-project (Kindling).
+Harbour is now **paused**, and the sphere-nurture problem was set aside
+for a later project.
 
 ---
 
@@ -130,8 +130,8 @@ is.
 
 **Proposed solution:**
 Every future product idea starts with the business number it moves and what
-happens to that number without it. Kindling was scoped that way from the first
-question, and the problem statement is the first artifact rather than the last.
+happens to that number without it. The problem statement should be the first
+artifact rather than the last.
 
 ---
 
@@ -178,7 +178,7 @@ findings.
 
 | Priority | Action | Owner | Due Date | Status |
 |----------|--------|-------|----------|--------|
-| 1 | Write Kindling's problem statement and hypothesis before any Kindling code | Britton | 2026-10-08 | Not Started |
+| 1 | Write the next project's problem statement and hypothesis before any code | Britton | 2026-10-08 | Not Started |
 | 2 | Interview the practitioner before building, in the new project | Britton | 2026-10-15 | Not Started |
 | 3 | Ask GitHub Support to garbage-collect the old Harbour objects | Britton | 2026-10-03 | Not Started |
 | 4 | Set a standing checkpoint: every 2 weeks, ask what business number this moves | Britton | 2026-10-08 | Not Started |
@@ -187,12 +187,12 @@ findings.
 ### Action Item Details
 
 **Action 1: Problem statement and hypothesis first**
-- What: Run `define-problem-statement` then `define-hypothesis` for Kindling, committed before any product code.
-- Why: Addresses theme 1. Harbour's first commit was a feature; Kindling's first commit is the discovery handoff, and the next should be the problem.
-- Success criteria: Both artifacts committed to `/Users/britton/kindling` with no application code in the repository.
+- What: Run `define-problem-statement` then `define-hypothesis` for the next project, committed before any product code.
+- Why: Addresses theme 1. Harbour's first commit was a feature; the next project's should be the problem.
+- Success criteria: Both artifacts committed with no application code in the repository.
 
 **Action 2: Practitioner interview before build**
-- What: For Kindling, put the compliance and practice questions to the broker *before* the first feature, not after — particularly anything touching client communication, record-keeping, and the broker file.
+- What: For the next project, put the compliance and practice questions to the broker *before* the first feature, not after — particularly anything touching client communication, record-keeping, and the broker file.
 - Why: Addresses theme 3. The HOA calculator is the price of getting this backwards once.
 - Success criteria: A written answer set exists before the first feature ships.
 
@@ -217,7 +217,6 @@ findings.
 
 - **The contingency stage model** — the broker's best idea, fully specified in `change_log.md` day 10. Deferred because Harbour is paused, not because it's wrong; it would be the first thing to build if Harbour resumes.
 - **The inspection agent** — complete design, unbuilt, with an attorney's warning attached ("don't look like you outsourced the job"). Deferred as a design artifact.
-- **The 68 non-homeowners** — Kindling's hardest unanswered question. Deferred to that project's discovery.
 - **Gamification (60 Daily Points of Rhythm)** — deferred until content exists; it failed before for the same reason the calls stopped.
 
 ---
@@ -254,7 +253,7 @@ findings.
 
 ## Next Retrospective
 
-**Scheduled:** 2026-11-01, covering Kindling's first build-and-test cycle
+**Scheduled:** 2026-11-01, covering the next project's first build-and-test cycle
 **Focus areas:** Did the problem statement precede the code? Did the practitioner interview happen before the build? Did weekly high-impact contacts actually move from the 0.5 baseline?
 
 ---
