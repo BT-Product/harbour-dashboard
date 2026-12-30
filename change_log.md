@@ -1719,6 +1719,36 @@ truth for every purchase-first client.
 It now names whichever closes first, first. Small fix; it was the one sentence
 on the page whose entire job is sequence, and it had the sequence backwards.
 
+## Day 12 — 2026-12-29 (Closed)
+
+### Shutting Harbour down
+
+Britton decided to close the project, which had been paused since 2026-10-01.
+
+Checking production first turned up something nobody had noticed: **the
+Supabase project had already been paused**, almost certainly Supabase's
+automatic pause for inactive free projects. Its hostname no longer resolved.
+So the app was not idle but broken — the login page loaded, sign-in failed, and
+`/api/health` returned 503 — and that is what anyone following a portfolio link
+would have seen. The nightly reminder job was still firing on Vercel every
+night, failing quietly because it couldn't reach the database; it would have
+started emailing again the moment the database came back.
+
+Taken offline in a way that doesn't depend on the database at all:
+
+- `src/proxy.ts` now rewrites every page to a static `/closed` notice and
+  answers every `/api/*` route — the reminder job and the health check
+  included — with 410 Gone. Nothing on any request path touches Supabase.
+- `vercel.json`, which held only the nightly cron, is deleted, so the schedule
+  goes with the next deploy.
+- The README, `project.md` and this log now say plainly that Harbour is closed
+  and why, and drop the forward-looking language about offering it to other
+  agents. The README was the urgent one: it is the page employers reach from
+  the case study, and it still described a live pilot.
+
+Reopening is a revert of `src/proxy.ts` and `vercel.json`, and the closure
+comment in the proxy says so.
+
 ### Not yet done
 
 - Pilot cohort is one client deep (onboarded 2026-09-10) and

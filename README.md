@@ -1,11 +1,13 @@
 # Harbour
 
-A client-facing dashboard that makes a real estate transaction feel processed
-instead of hectic. It's built by a practicing real estate agent, who is also
-its first tenant.
+A client-facing dashboard meant to make a real estate transaction feel
+processed instead of hectic, built by a practicing real estate agent and run as
+a small discovery pilot with his own clients.
 
-**Live:** https://harbour-dashboard-ten.vercel.app
-**Status:** discovery phase, in production with a live pilot client
+**Status: closed (December 2026).** The pilot ran from September to October
+2026, was paused, and has since been shut down. The app now shows a closure
+notice, the nightly reminder job is off, and this repository is archived. The
+reasoning is kept here because it's the useful part. **[Why it closed →](RETROSPECTIVE.md)**
 
 Buying or selling a home means weeks of silence punctuated by jargon. The client
 doesn't know what's happening, so they call their agent, who repeats the same
@@ -15,17 +17,38 @@ they've toured with their agent's notes, and, for a **move-up buyer** carrying
 a sale and a purchase at once, how the two timelines relate and where the
 coordination risk sits.
 
-That last case is why the product exists. A pure buyer has one timeline, and so
+That last case is why the product existed. A pure buyer has one timeline, and so
 does a pure seller. A move-up buyer has two that must land in the right order,
-and no generic status tracker handles that. Harbour is built for the hard case,
-and the simpler ones come along for free.
+and no generic status tracker handles that. Harbour was built for the hard case,
+so the simpler ones came along for free.
 
-The data model has been multi-tenant since day one. The eventual play is B2B2C:
-other agents as paying customers, their clients as end users.
+## Why it closed
 
-## How it's being run
+Harbour was built from an observation — the process is hard on clients and
+agents — rather than from evidence about the business, and that turned out to
+be the whole story. Its hypothesis was about how clients *felt*, and nobody
+asked which business number it was supposed to move until three weeks in.
 
-Harbour is being run as a hypothesis test, not a launch.
+When that question was asked, the answer paused the project. Harbour served
+clients who had already signed, for the 60–90 days a transaction takes: five or
+six people a year. The agent's business needed to grow from roughly six deals a
+year to ten or twelve, and those deals are won in the *years between*
+transactions, when past clients and acquaintances decide who to call. A product
+that only exists during a transaction can't move that number, however well it
+works.
+
+The pilot also could never have validated the hypothesis. It reached one real
+client, never the move-up buyer it was designed for, and that client opened the
+dashboard on two days against a target of two visits a week.
+
+The full retrospective is in [`RETROSPECTIVE.md`](RETROSPECTIVE.md), and the
+one-line record of every assumption and what corrected it is in
+[`DECISIONS.md`](DECISIONS.md). The work that followed starts from the
+business constraint instead of from a product idea.
+
+## How it was run
+
+Harbour was run as a hypothesis test, not a launch.
 
 - **Hypothesis:** move-up buyers with self-serve visibility into both
   transactions will visit habitually and feel more in control, without feeling
@@ -38,9 +61,10 @@ Harbour is being run as a hypothesis test, not a launch.
   replacing the human contact that earns referrals. High usage is a false
   positive if the relationship gets thinner.
 
-**Where it stands:** one pilot client so far, and not yet a move-up buyer, the
-case the hypothesis actually depends on. With a cohort of one, none of the
-thresholds can be read yet.
+**How it ended:** one real pilot client, never a move-up buyer — the case the
+hypothesis depended on — and two visit days in three weeks. With a cohort of
+one, none of the thresholds could be read, and the one signal available was
+below target.
 
 ### What the first real client changed
 
@@ -64,22 +88,27 @@ never have spotted this ourselves, because we already knew what each section
 held.
 
 The reasoning behind decisions like this is in the tracking docs:
-[`project.md`](project.md) (what this is, current phase),
+[`project.md`](project.md) (what this was, and its final state),
 [`strategy.md`](strategy.md) (hypothesis, measurement, design reasoning), and
 [`change_log.md`](change_log.md) (what was built each day and why). Reversed
 decisions are recorded as reversals, with the argument that changed them.
 
-## What's built
+## What was built
 
-**Clients** sign in to an overview that says where things stand in one plain
-sentence ("You're house hunting. Your next tour is Sunday"), then shows what's
+**Clients** signed in to an overview that said where things stood in one plain
+sentence ("You're house hunting. Your next tour is Sunday"), then showed what's
 inside each section: upcoming tours with stops and times, homes seen with the
 agent's notes and favorites, a stage timeline with plain-language explainers,
 inspection items, key dates, and an HOA-adjusted affordability calculator based
-on their pre-approval. Nothing is editable. It's a window, not a workspace.
-The evening before a tour, they get one email listing every stop.
+on their pre-approval. Nothing was editable: a window, not a workspace. The
+evening before a tour, they got one email listing every stop.
 
-**The agent** manages everything from `/agent`: a home view of active clients
+A managing broker's review later ruled the affordability calculator out —
+amortisation is the lender's licensed work, not an agent's — and proposed a
+better stage model built around contingencies. Both are recorded in
+[`change_log.md`](change_log.md); the project closed before either was built.
+
+**The agent** managed everything from `/agent`: a home view of active clients
 and tours that still need a debrief, a per-client page (overview, tours, homes
 seen, inspections, financials), and a standalone debrief form built for a phone
 in a parking lot between showings. A client's whole lifecycle, from invite to
@@ -138,14 +167,15 @@ though their auth record said the invite was accepted.
 More architectural notes, the full list of database functions, and the
 conventions for extending any of this are in [`CLAUDE.md`](CLAUDE.md).
 
-## In design: the inspection agent
+## Designed, never built: the inspection agent
 
-**The design is complete and nothing is built yet.** It's deliberately kept out
-of the discovery pilot so the two don't muddy each other, and unlike the
-dashboard it's designed for many agents from the start. Before any build, a
-broker and a real estate attorney will review the rules for how it frames
-findings. The full reasoning, including the decisions that were reversed, is
-in [`strategy.md`](strategy.md).
+**The design was completed and nothing was built.** It was kept out of the
+discovery pilot so the two wouldn't muddy each other. A broker and a real
+estate attorney were asked to review the rules for how it frames findings; the
+attorney's main warning — that the risk is looking like the realtor outsourced
+the job to an AI — is recorded in [`strategy.md`](strategy.md), along with the
+full reasoning and the decisions that were reversed. It closed with the rest of
+Harbour.
 
 In this section, **the AI** means the inspection agent and **the realtor**
 means the human agent, to keep the two apart.
@@ -278,7 +308,7 @@ live client's reports did.
 
 Next.js (App Router, TypeScript, Tailwind, shadcn/ui on Base UI) deployed on
 Vercel. Supabase for Postgres and auth. Resend for outbound client email, with
-the nightly reminder run by Vercel Cron. No ORM: plain `@supabase/supabase-js`
+the nightly reminder run by Vercel Cron until the project closed. No ORM: plain `@supabase/supabase-js`
 and `@supabase/ssr` queries against hand-written types in
 `src/lib/supabase/database.types.ts`.
 
@@ -287,6 +317,11 @@ re-checks authorization from `auth.uid()` on the server, rather than through
 table grants. Row-level security scopes every client-owned row to its tenant.
 
 ## Running it locally
+
+Since closing, `src/proxy.ts` sends every page to a static closure notice and
+answers every API route with 410 Gone. To run the app itself, restore that
+file's previous version (it called `updateSession` from
+`src/lib/supabase/middleware.ts`), then:
 
 ```bash
 npm install
@@ -301,7 +336,7 @@ domain), and `CRON_SECRET`. The example file documents each one.
 ```bash
 npm run build    # production build; also type-checks and lints
 npm run lint
-npm run seed     # demo agent + move-up / buyer / seller cohort, fixed password
+npm run seed     # demo agent + move-up / buyer / seller cohort; prints a generated password
 npm run invite-client -- "client@example.com" "Jane Client" "555-0100"
 ```
 

@@ -16,10 +16,12 @@ product — no shared branding, data, or logic with Harbour.
 
 ## Current phase
 
-**Discovery, now with a live client.** Validating the core hypothesis
-(see `strategy.md`) with a small pilot cohort before any decision on
-broader rollout or the B2B2C path. Pre-committed success thresholds are set; nothing about "launch" is
-implied until those are read out.
+**Closed, 2026-12-29.** Paused 2026-10-01 after a business review found
+Harbour could not move the number the business needed (see
+`RETROSPECTIVE.md`), then shut down. The app serves a static closure notice,
+the nightly tour-reminder job is removed, and the repository is archived.
+Everything below describes the project as it stood while running and is kept
+as a record, not a plan.
 
 V1 shipped to production during discovery and has kept moving: client
 dashboard, auth, health check, and an agent surface that grew past the
